@@ -223,11 +223,11 @@ const planDataMap = {
 };
 
 const proPricesEUR = {
-  "1 Month": 9.99,
-  "6 Months": 45,
-  "1 Year": 65,
-  "2 Years": 110,
-  "3 Years": 150
+  "1 Month": { price: 9.99, original: 15 },
+  "6 Months": { price: 45, original: 60 },
+  "1 Year": { price: 65, original: 80 },
+  "2 Years": { price: 110, original: 150 },
+  "3 Years": { price: 150, original: 180 }
 };
 const proRenewalEUR = 12;
 // Match the VIP catalog's fixed USD pricing ratio and whole-dollar rounding.
@@ -249,8 +249,8 @@ function planOffer(tier, name, currency = currentCurrency) {
   const renewal = plan.intro ? (isPro ? proAmount(proRenewalEUR) : plan.renewal[currency]) : null;
 
   return {
-    price: isPro ? proAmount(proPricesEUR[name]) : plan[currency],
-    original: isPro ? null : plan.original?.[currency],
+    price: isPro ? proAmount(proPricesEUR[name].price) : plan[currency],
+    original: isPro ? proAmount(proPricesEUR[name].original) : plan.original[currency],
     renewalLabel: renewal === null ? "" : `${symbol}${formatAmount(renewal)}/month`,
     period: plan.period[currency],
     symbol,
@@ -392,7 +392,8 @@ function setCurrency(curr) {
       } else {
         const [length, unit] = name.split(" ");
         const months = Number(length) * (unit.startsWith("Year") ? 12 : 1);
-        chipEl.textContent = `${sym}${(offer.price / months).toFixed(2)} / mo equivalent`;
+        const saving = Math.round((1 - offer.price / offer.original) * 100);
+        chipEl.textContent = `${sym}${(offer.price / months).toFixed(2)} / mo · Save ${saving}%`;
       }
     }
   });
