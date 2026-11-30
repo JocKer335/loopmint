@@ -28,7 +28,7 @@
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://loopmint.net/#organization","name":"LoopMint","url":"https://loopmint.net/","logo":"https://loopmint.net/assets/loopmint-mark-transparent.png"},{"@type":"WebSite","@id":"https://loopmint.net/#website","name":"LoopMint","url":"https://loopmint.net/","publisher":{"@id":"https://loopmint.net/#organization"},"inLanguage":"en"},{"@type":"FAQPage","@id":"https://loopmint.net/#faq","mainEntity":[{"@type":"Question","name":"What do I need to watch?","acceptedAnswer":{"@type":"Answer","text":"You’ll need a supported device and a reliable internet connection. We have setup guides for Smart TVs, streaming sticks, boxes, phones, tablets, and computers."}},{"@type":"Question","name":"How long does setup take?","acceptedAnswer":{"@type":"Answer","text":"It depends on your device and the player app. Tell us the model you have and we’ll point you to the right instructions."}},{"@type":"Question","name":"Is there a contract?","acceptedAnswer":{"@type":"Answer","text":"Choose from 1 month, 6 months, 1 year, 2 years, or 3 years. Plans renew only if you ask to continue. Please read the plan terms and refund policy before you pay."}},{"@type":"Question","name":"What affects picture quality?","acceptedAnswer":{"@type":"Answer","text":"Your internet connection, device, app, and the option you choose can all affect picture quality. Try it on your own screen and connection during the free trial."}},{"@type":"Question","name":"Can I try it before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Request a free 24-hour trial before choosing a paid plan. You don’t need a payment card to send the request."}},{"@type":"Question","name":"Is LoopMint available in my country?","acceptedAnswer":{"@type":"Answer","text":"You can ask about a trial or plan from anywhere in the world. What’s available and which apps work can depend on your country and device, so tell Sales & Setup where you’ll watch. See the availability guide."}},{"@type":"Question","name":"Is player-app activation included?","acceptedAnswer":{"@type":"Answer","text":"Every LoopMint plan except the one-month plan includes free activation for a compatible player app. Six-month and one-year plans cover one year of activation. Two-year and three-year plans cover lifetime activation under the app provider’s licence terms. Viewing access lasts for the plan you buy."}}]}]}</script>
     <link rel="preload" href="assets/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.min.css?v=4509d5f6c326" />
+    <link rel="stylesheet" href="styles.min.css?v=a77cdb34a764" />
     <link rel="stylesheet" href="motion.min.css?v=c6a519576a7c" />
 
     <!-- FAVICON & BRAND ICON -->
@@ -459,92 +459,103 @@
         </div>
       </section>
 
-      <section class="white-section pricing-section ambient-motion-surface" id="pricing">
+      <section class="pricing-section" id="pricing">
         <div class="shell">
           <div class="pricing-header">
             <div>
-              <p class="kicker orange">Pricing</p>
               <h2>Choose your server and plan.</h2>
-              <p class="pricing-sub">Compare plans on two separate servers. Plans of six months or longer include activation for a compatible player. See the <a href="terms.html">plan terms</a> and <a href="refunds.html">refund policy</a>.</p>
+              <p class="pricing-sub">Compare Pro and VIP by term, price and player activation. See the <a href="terms.html">plan terms</a> and <a href="refunds.html">refund policy</a>.</p>
             </div>
             <div class="pricing-header-right">
-              <nav class="pricing-jump" aria-label="Find server plans">
-                <a href="#pro-plans">Pro plans</a>
-                <a href="#vip-plans">VIP plans</a>
-              </nav>
               <div class="currency-switch-wrapper" id="page-currency-switch" role="group" aria-label="Preferred pricing currency">
                 <button type="button" class="currency-toggle-btn active" data-curr="EUR" aria-pressed="true">EUR €</button>
                 <button type="button" class="currency-toggle-btn" data-curr="USD" aria-pressed="false">USD $</button>
               </div>
             </div>
           </div>
+          <div class="pricing-server-picker" id="pricing-server-picker" role="group" aria-label="Choose a server" hidden>
+            <button type="button" aria-controls="pro-plans" aria-pressed="true">
+              <strong>Pro</strong>
+              <span>Advanced professional server</span>
+            </button>
+            <button type="button" aria-controls="vip-plans" aria-pressed="false">
+              <strong>VIP</strong>
+              <span>Our most advanced server</span>
+            </button>
+          </div>
+
           <section class="pricing-tier" id="pro-plans" data-tier="Pro" aria-labelledby="pro-plans-title">
             <header class="pricing-tier-heading">
-              <h3 id="pro-plans-title"><span>Pro</span> Advanced professional server</h3>
+              <h3 id="pro-plans-title">Pro plans</h3>
             </header>
             <div class="price-grid">
-              <article class="price-card intro-price-card pro-price-card">
+              <article class="price-card intro-price-card">
                 <div class="price-card-top">
                   <span class="price-tier">NEW CLIENT OFFER</span>
                   <h4>1 Month</h4>
-                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;9.99</strong><span class="price-period">/ first month</span></div>
+                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;9.99</strong><span class="price-period">first month</span></div>
                   <div class="monthly-breakdown-chip intro-offer-chip">Then &#8364;12 / month</div>
                 </div>
                 <ul>
-                  <li>Live TV and on-demand</li>
+                  <li>Live TV &amp; on-demand</li>
                   <li>Player activation sold separately</li>
                   <li>Setup help on WhatsApp</li>
                 </ul>
                 <button type="button" data-plan="1 Month" aria-label="Choose Pro 1 month">Get your first month</button>
               </article>
-              <article class="price-card pro-price-card">
+              <article class="price-card">
                 <div class="price-card-top">
+                  <span class="price-tier">FLEXIBLE</span>
                   <h4>6 Months</h4>
-                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;45</strong><span class="price-period">/ 6 months</span></div>
-                  <div class="monthly-breakdown-chip">&#8364;7.50 / mo equivalent</div>
+                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;45</strong><span class="price-period">6 months</span></div>
+                  <div class="monthly-breakdown-chip save-19">&#8364;7.50 / mo equivalent</div>
                 </div>
                 <ul>
-                  <li>Live TV and on-demand</li>
-                  <li>One year of player activation</li>
+                  <li>Live TV &amp; on-demand</li>
+                  <li>One year of player activation included</li>
                   <li>Setup help on WhatsApp</li>
                 </ul>
                 <button type="button" data-plan="6 Months" aria-label="Choose Pro 6 months">Choose 6 months</button>
               </article>
-              <article class="price-card pro-price-card featured">
+              <article class="price-card featured">
+                <em>Annual pick</em>
                 <div class="price-card-top">
+                  <span class="price-tier">ANNUAL</span>
                   <h4>1 Year</h4>
-                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;65</strong><span class="price-period">/ year</span></div>
-                  <div class="monthly-breakdown-chip">&#8364;5.42 / mo equivalent</div>
+                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;65</strong><span class="price-period">year</span></div>
+                  <div class="monthly-breakdown-chip save-44">&#8364;5.42 / mo equivalent</div>
                 </div>
                 <ul>
-                  <li>Live TV and on-demand</li>
-                  <li>One year of player activation</li>
+                  <li>Live TV &amp; on-demand</li>
+                  <li>One year of player activation included</li>
                   <li>Setup help on WhatsApp</li>
                 </ul>
                 <button type="button" data-plan="1 Year" aria-label="Choose Pro 1 year">Choose 1 year</button>
               </article>
-              <article class="price-card pro-price-card">
+              <article class="price-card">
                 <div class="price-card-top">
+                  <span class="price-tier">LONG RUN</span>
                   <h4>2 Years</h4>
-                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;110</strong><span class="price-period">/ 2 years</span></div>
-                  <div class="monthly-breakdown-chip">&#8364;4.58 / mo equivalent</div>
+                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;110</strong><span class="price-period">2 years</span></div>
+                  <div class="monthly-breakdown-chip save-62">&#8364;4.58 / mo equivalent</div>
                 </div>
                 <ul>
-                  <li>Live TV and on-demand</li>
-                  <li>Lifetime player activation</li>
+                  <li>Live TV &amp; on-demand</li>
+                  <li>Lifetime player activation included</li>
                   <li>Setup help on WhatsApp</li>
                 </ul>
                 <button type="button" data-plan="2 Years" aria-label="Choose Pro 2 years">Choose 2 years</button>
               </article>
-              <article class="price-card pro-price-card">
+              <article class="price-card">
                 <div class="price-card-top">
+                  <span class="price-tier">MAXIMUM TERM</span>
                   <h4>3 Years</h4>
-                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;150</strong><span class="price-period">/ 3 years</span></div>
-                  <div class="monthly-breakdown-chip">&#8364;4.17 / mo equivalent</div>
+                  <div class="price-amount no-original-price"><strong class="current-price">&#8364;150</strong><span class="price-period">3 years</span></div>
+                  <div class="monthly-breakdown-chip save-62">&#8364;4.17 / mo equivalent</div>
                 </div>
                 <ul>
-                  <li>Live TV and on-demand</li>
-                  <li>Lifetime player activation</li>
+                  <li>Live TV &amp; on-demand</li>
+                  <li>Lifetime player activation included</li>
                   <li>Setup help on WhatsApp</li>
                 </ul>
                 <button type="button" data-plan="3 Years" aria-label="Choose Pro 3 years">Choose 3 years</button>
@@ -554,7 +565,7 @@
 
           <div class="pricing-tier" id="vip-plans" data-tier="VIP" aria-labelledby="vip-plans-title" role="region">
             <header class="pricing-tier-heading">
-              <h3 id="vip-plans-title"><span>VIP</span> Our most advanced server</h3>
+              <h3 id="vip-plans-title">VIP plans</h3>
             </header>
           <div class="price-grid">
 
@@ -563,16 +574,13 @@
               <div class="price-card-top">
                 <span class="price-tier">NEW CLIENT OFFER</span>
                 <h4>1 Month</h4>
-                <div class="price-amount"><span class="original-price">€20</span><strong class="current-price">€12</strong><span class="price-period">/ first month</span></div>
+                <div class="price-amount"><span class="original-price">€20</span><strong class="current-price">€12</strong><span class="price-period">first month</span></div>
                 <div class="monthly-breakdown-chip intro-offer-chip">New clients · then €17 / month</div>
               </div>
               <ul>
-                <li>Live &amp; On-Demand Content</li>
+                <li>Live TV &amp; on-demand</li>
                 <li>Player activation sold separately</li>
-                <li>Good for testing the service</li>
-                <li>Main device setup support</li>
-                <li>Content guide categories</li>
-                <li>WhatsApp Support</li>
+                <li>Setup help on WhatsApp</li>
               </ul>
               <button data-plan="1 Month" data-price="€12">Get your first month</button>
             </article>
@@ -582,16 +590,13 @@
               <div class="price-card-top">
                 <span class="price-tier">FLEXIBLE</span>
                 <h4>6 Months</h4>
-                <div class="price-amount"><span class="original-price">€65</span><strong class="current-price">€55</strong><span class="price-period">/ 6 months</span></div>
+                <div class="price-amount"><span class="original-price">€65</span><strong class="current-price">€55</strong><span class="price-period">6 months</span></div>
                 <div class="monthly-breakdown-chip save-19">€9.17 / mo · Save 15%</div>
               </div>
               <ul>
-                <li>Live &amp; On-Demand Content</li>
-                <li>Free player activation for one year</li>
-                <li>Longer viewing window</li>
-                <li>Setup refresh help</li>
-                <li>Expiry reminders</li>
-                <li>WhatsApp Support</li>
+                <li>Live TV &amp; on-demand</li>
+                <li>One year of player activation included</li>
+                <li>Setup help on WhatsApp</li>
               </ul>
               <button data-plan="6 Months" data-price="€55">Choose 6 months</button>
             </article>
@@ -602,16 +607,13 @@
               <div class="price-card-top">
                 <span class="price-tier">ANNUAL</span>
                 <h4>1 Year</h4>
-                <div class="price-amount"><span class="original-price">€95</span><strong class="current-price">€85</strong><span class="price-period">/ year</span></div>
+                <div class="price-amount"><span class="original-price">€95</span><strong class="current-price">€85</strong><span class="price-period">year</span></div>
                 <div class="monthly-breakdown-chip save-44">€7.08 / mo · Save 11%</div>
               </div>
               <ul>
-                <li>Best balance for most homes</li>
-                <li>Free player activation for one year</li>
-                <li>Setup guidance</li>
-                <li>Favorites &amp; App Guidance</li>
-                <li>Plan expiry reminders</li>
-                <li>Renewal Reminders</li>
+                <li>Live TV &amp; on-demand</li>
+                <li>One year of player activation included</li>
+                <li>Setup help on WhatsApp</li>
               </ul>
               <button data-plan="1 Year" data-price="€85">Choose 1 year</button>
             </article>
@@ -621,16 +623,13 @@
               <div class="price-card-top">
                 <span class="price-tier">LONG RUN</span>
                 <h4>2 Years</h4>
-                <div class="price-amount"><span class="original-price">€180</span><strong class="current-price">€150</strong><span class="price-period">/ 2 years</span></div>
+                <div class="price-amount"><span class="original-price">€180</span><strong class="current-price">€150</strong><span class="price-period">2 years</span></div>
                 <div class="monthly-breakdown-chip save-62">€6.25 / mo · Save 17%</div>
               </div>
               <ul>
-                <li>24 total months</li>
-                <li>Free lifetime player activation</li>
-                <li>Lower long-run rate</li>
-                <li>Expanded Setup Assistance</li>
-                <li>TV &amp; Receiver Compatibility</li>
-                <li>Support during your plan</li>
+                <li>Live TV &amp; on-demand</li>
+                <li>Lifetime player activation included</li>
+                <li>Setup help on WhatsApp</li>
               </ul>
               <button data-plan="2 Years" data-price="€150">Choose 2 years</button>
             </article>
@@ -640,25 +639,17 @@
               <div class="price-card-top">
                 <span class="price-tier">MAXIMUM TERM</span>
                 <h4>3 Years</h4>
-                <div class="price-amount"><span class="original-price">€250</span><strong class="current-price">€200</strong><span class="price-period">/ 3 years</span></div>
+                <div class="price-amount"><span class="original-price">€250</span><strong class="current-price">€200</strong><span class="price-period">3 years</span></div>
                 <div class="monthly-breakdown-chip save-62">€5.56 / mo · Save 20%</div>
               </div>
               <ul>
-                <li>36 total months</li>
-                <li>Free lifetime player activation</li>
-                <li>Long-term price certainty</li>
-                <li>Expanded Setup Assistance</li>
-                <li>TV &amp; Receiver Compatibility</li>
-                <li>Support during your plan</li>
+                <li>Live TV &amp; on-demand</li>
+                <li>Lifetime player activation included</li>
+                <li>Setup help on WhatsApp</li>
               </ul>
               <button data-plan="3 Years" data-price="€200">Choose 3 years</button>
             </article>
 
-          </div>
-
-          <div class="player-activation-note">
-            <strong>Which player can I activate?</strong>
-              <p>Tell <a href="https://wa.me/447907504571" target="_blank" rel="noreferrer">Sales &amp; Setup</a> which app and device you use. We’ll confirm whether we can activate that player for you. Lifetime activation follows the app provider’s licence terms. Your viewing access lasts for the plan you choose.</p>
           </div>
 
           <!-- PACKAGE ECONOMIZATION & COMPARISON MATRIX -->
@@ -806,6 +797,12 @@
             </div>
           </div>
           </div>
+
+          <div class="player-activation-note">
+            <strong>Which player can I activate?</strong>
+              <p>Tell <a href="https://wa.me/447907504571" target="_blank" rel="noreferrer">Sales &amp; Setup</a> which app and device you use. We’ll confirm whether we can activate that player for you. Lifetime activation follows the app provider’s licence terms. Your viewing access lasts for the plan you choose.</p>
+          </div>
+
         </div>
       </section>
 
@@ -1373,6 +1370,6 @@
       </div>
     </div>
 
-    <script src="script.min.js?v=655bddbd3b1c"></script>
+    <script src="script.min.js?v=2fbad767d7f4"></script>
   </body>
 </html>

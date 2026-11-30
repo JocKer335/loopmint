@@ -1187,7 +1187,7 @@ document.addEventListener("mouseleave", (e) => {
 // -------------------------------------------------------------
 document.addEventListener("click", (e) => {
   const link = e.target.closest('a[href^="#"]');
-  if (!link || link.closest(".pricing-jump")) return;
+  if (!link) return;
 
   const targetId = link.getAttribute("href");
   if (!targetId || targetId === "#") return;
@@ -1240,6 +1240,38 @@ function highlightNavOnScroll() {
 window.addEventListener("scroll", highlightNavOnScroll);
 window.addEventListener("load", highlightNavOnScroll);
 
+function initialisePricingServerPicker() {
+  const picker = document.getElementById("pricing-server-picker");
+  if (!picker) return;
+
+  const choices = [...picker.querySelectorAll("button[aria-controls]")];
+  const panels = choices.map(button => document.getElementById(button.getAttribute("aria-controls")));
+
+  function selectPanel(panel) {
+    panels.forEach((item, index) => {
+      const selected = item === panel;
+      item.hidden = !selected;
+      choices[index].setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function linkedPanel() {
+    return panels.find(panel => location.hash === "#" + panel.id);
+  }
+
+  selectPanel(linkedPanel() || panels[0]);
+  choices.forEach((button, index) => {
+    button.addEventListener("click", () => selectPanel(panels[index]));
+  });
+  window.addEventListener("hashchange", () => {
+    const panel = linkedPanel();
+    if (!panel) return;
+    selectPanel(panel);
+    panel.scrollIntoView();
+  });
+  picker.hidden = false;
+}
+
 function initialiseYearEndOffer() {
   const dialog = document.getElementById("year-end-offer");
   if (!dialog || window.self !== window.top || !yearEndOfferActive()) return;
@@ -1274,4 +1306,5 @@ function initialiseYearEndOffer() {
   waitForExpiry();
 }
 setCurrency(currentCurrency);
+initialisePricingServerPicker();
 initialiseYearEndOffer();
