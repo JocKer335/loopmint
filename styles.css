@@ -8772,12 +8772,37 @@ main > section[id] {
   overflow-wrap: anywhere;
 }
 
-/* Dark pricing section and responsive server chooser. */
+/* Pricing follows the site's day/night toggle while the plan cards keep their own palette. */
 .pricing-section {
-  color: #f2f8ff;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(34, 122, 131, .28), transparent 60%),
-    #0d1929;
+  --pricing-bg: #0d1929;
+  --pricing-glow: rgba(34, 122, 131, .28);
+  --pricing-ink: #f2f8ff;
+  --pricing-muted: #bbcfdf;
+  --pricing-link: #8ee9d0;
+  --pricing-control-bg: #132b3b;
+  --pricing-control-border: #456171;
+  --pricing-focus: #87eddb;
+  --pricing-pro-bg: #184746;
+  --pricing-pro-border: #80e6cc;
+  --pricing-vip-bg: #49311e;
+  --pricing-vip-border: #f3b67a;
+  color: var(--pricing-ink);
+  background: radial-gradient(ellipse at 50% 0%, var(--pricing-glow), transparent 60%), var(--pricing-bg);
+}
+
+body.theme-bright .pricing-section {
+  --pricing-bg: #f5faf8;
+  --pricing-glow: rgba(108, 205, 178, .22);
+  --pricing-ink: #102638;
+  --pricing-muted: #455f6c;
+  --pricing-link: #076b58;
+  --pricing-control-bg: #fff;
+  --pricing-control-border: #a2b9bb;
+  --pricing-focus: #087761;
+  --pricing-pro-bg: #e2f6ee;
+  --pricing-pro-border: #408b76;
+  --pricing-vip-bg: #fff0dc;
+  --pricing-vip-border: #ab7036;
 }
 
 .pricing-section .pricing-header {
@@ -8785,36 +8810,36 @@ main > section[id] {
 }
 
 #pricing .pricing-header h2 {
-  color: #f2f8ff !important;
+  color: var(--pricing-ink) !important;
 }
 
 #pricing .pricing-sub {
-  color: #bbcfdf !important;
+  color: var(--pricing-muted) !important;
 }
 
 .pricing-section .player-activation-note p {
-  color: #bbcfdf;
+  color: var(--pricing-muted);
 }
 
 .pricing-section .pricing-sub a,
 .pricing-section .player-activation-note a {
-  color: #8ee9d0;
+  color: var(--pricing-link);
   text-underline-offset: 3px;
 }
 
 .pricing-section .player-activation-note {
-  color: #f2f8ff;
+  color: var(--pricing-ink);
   padding-block: 20px;
 }
 
 #page-currency-switch {
-  border-color: #588090;
-  background: rgba(255, 255, 255, .045);
+  border-color: var(--pricing-control-border);
+  background: var(--pricing-control-bg);
 }
 
 #page-currency-switch .currency-toggle-btn {
   min-height: 32px;
-  color: #dce9f5;
+  color: var(--pricing-ink);
 }
 
 #page-currency-switch .currency-toggle-btn.active {
@@ -8833,27 +8858,27 @@ main > section[id] {
 
 .pricing-server-picker button {
   padding: 12px 15px;
-  border: 1px solid #456171;
+  border: 1px solid var(--pricing-control-border);
   border-radius: 14px;
-  background: #132b3b;
-  color: #f1f7fd;
+  background: var(--pricing-control-bg);
+  color: var(--pricing-ink);
   cursor: pointer;
   text-align: left;
   transition: border-color .2s ease, background .2s ease;
 }
 
 .pricing-server-picker button:hover {
-  border-color: #9ab9c7;
+  border-color: var(--pricing-focus);
 }
 
 .pricing-server-picker button[aria-pressed="true"] {
-  border-color: #80e6cc;
-  background: #184746;
+  border-color: var(--pricing-pro-border);
+  background: var(--pricing-pro-bg);
 }
 
 .pricing-server-picker button[aria-controls="vip-plans"][aria-pressed="true"] {
-  border-color: #f3b67a;
-  background: #49311e;
+  border-color: var(--pricing-vip-border);
+  background: var(--pricing-vip-bg);
 }
 
 .pricing-server-picker button strong,
@@ -8868,7 +8893,7 @@ main > section[id] {
 
 .pricing-server-picker button span {
   margin-top: 3px;
-  color: #d6e6ee;
+  color: var(--pricing-muted);
   font-size: .78rem;
   line-height: 1.35;
 }
@@ -8892,7 +8917,7 @@ main > section[id] {
 
 .pricing-tier-heading h3 {
   margin: 0;
-  color: #f2f8ff;
+  color: var(--pricing-ink);
   font-size: clamp(1.45rem, 3vw, 1.9rem);
   font-weight: 900;
   line-height: 1.15;
@@ -8925,10 +8950,14 @@ main > section[id] {
   margin-top: auto;
 }
 
-.pricing-tier .price-card button:focus-visible,
+.pricing-tier .price-card button:focus-visible {
+  outline: 2px solid #87eddb;
+  outline-offset: 4px;
+}
+
 .pricing-server-picker button:focus-visible,
 #page-currency-switch button:focus-visible {
-  outline: 2px solid #87eddb;
+  outline: 2px solid var(--pricing-focus);
   outline-offset: 4px;
 }
 
