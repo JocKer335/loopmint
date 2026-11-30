@@ -173,7 +173,7 @@ const sumDiscountStatus = document.getElementById("sum-discount-status");
 const sumTotalToday = document.getElementById("sum-total-today");
 const btnSubmitWhatsapp = document.getElementById("btn-submit-whatsapp");
 const btnInquireWhatsapp = document.getElementById("btn-inquire-whatsapp");
-let selectedPaymentMethod = document.querySelector(".payment-opt-card.active")?.dataset.pm || "Card link";
+let selectedPaymentMethod = document.querySelector(".payment-opt-card.active")?.dataset.pm || "Link (Stripe)";
 function navigateToWhatsApp(url) {
   if (typeof window.trackLoopMintWhatsAppContact === "function") {
     window.trackLoopMintWhatsAppContact("sales");
@@ -368,6 +368,8 @@ function setCurrency(curr) {
   const annualPrice = planDataMap["1 Year"][curr];
   const bonus = yearEndOfferActive();
   const annualRate = sym + (annualPrice / 13).toFixed(2);
+  const bonusBadge = document.getElementById("vip-annual-bonus");
+  if (bonusBadge) bonusBadge.hidden = !bonus;
 
   // Update Page Pricing Cards & Breakdown Chips
   document.querySelectorAll(".pricing-tier .price-card").forEach((card) => {
@@ -385,7 +387,13 @@ function setCurrency(curr) {
       const index = Object.keys(planDataMap).indexOf(name);
       chipEl.textContent = name === "1 Year" && bonus ? `13 months · ${annualRate} / mo` : matrix.chips[index];
     } else if (chipEl) {
-      chipEl.textContent = `Then ${offer.renewalLabel}`;
+      if (offer.renewalLabel) {
+        chipEl.textContent = `Then ${offer.renewalLabel}`;
+      } else {
+        const [length, unit] = name.split(" ");
+        const months = Number(length) * (unit.startsWith("Year") ? 12 : 1);
+        chipEl.textContent = `${sym}${(offer.price / months).toFixed(2)} / mo equivalent`;
+      }
     }
   });
 
@@ -558,8 +566,11 @@ planOptCards.forEach((card) => {
 // Payment route card click
 paymentOptCards.forEach((card) => {
   card.addEventListener("click", () => {
-    paymentOptCards.forEach((item) => item.classList.remove("active"));
-    card.classList.add("active");
+    paymentOptCards.forEach((item) => {
+      const active = item === card;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
     selectedPaymentMethod = card.dataset.pm;
   });
 });
@@ -1176,7 +1187,7 @@ document.addEventListener("mouseleave", (e) => {
 // -------------------------------------------------------------
 document.addEventListener("click", (e) => {
   const link = e.target.closest('a[href^="#"]');
-  if (!link) return;
+  if (!link || link.closest(".pricing-jump")) return;
 
   const targetId = link.getAttribute("href");
   if (!targetId || targetId === "#") return;
