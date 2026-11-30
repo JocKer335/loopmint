@@ -2258,7 +2258,7 @@ body.theme-night .currency-toggle-btn.active {
   min-height: 16px;
 }
 
-.price-card h3 {
+.price-card h4 {
   font-size: 1.4rem;
   font-weight: 850;
   color: #ffffff;
@@ -8770,6 +8770,64 @@ main > section[id] {
   line-height: 1.2;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.pricing-tier + .pricing-tier {
+  margin-top: 44px;
+}
+
+.pricing-tier > h3 {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.price-card.pro-price-card {
+  min-height: 214px;
+  padding-top: 45px;
+  border-radius: 8px;
+  border-top: 3px solid #26d4a7;
+  background: #102b31;
+}
+
+.pro-price-card .price-tier {
+  position: absolute;
+  top: 17px;
+}
+
+.pro-price-card .price-card-top {
+  min-height: 0;
+  margin-bottom: 14px;
+}
+
+.pro-price-card .current-price {
+  font-size: 2.65rem;
+}
+
+.pro-price-card button {
+  color: #082b24;
+  background: #69e6c5;
+  border-color: transparent;
+}
+
+.pro-price-card button:hover {
+  color: #082b24;
+  background: #a0f2dc;
+}
+
+.plan-opt-price.plan-no-original::before,
+#sum-plan-price.plan-no-original::before {
+  content: none;
+}
+
+#sum-plan-price.plan-no-original {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: right;
+}
+
+#sum-plan-price.plan-no-original .summary-current-price {
+  grid-column: 1;
 }
 
 @media (max-width: 1279px) and (min-width: 981px) {
