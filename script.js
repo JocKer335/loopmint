@@ -123,12 +123,18 @@ faqDetails.forEach((detail) => {
 
 const dialogReturnFocus = new WeakMap();
 
-function focusDialog(dialog) {
-  dialogReturnFocus.set(dialog, document.activeElement);
-  requestAnimationFrame(() => {
-    if (dialog.getAttribute("aria-hidden") !== "false") return;
+function focusDialog(dialog, trigger = document.activeElement) {
+  dialogReturnFocus.set(dialog, trigger);
+  function moveFocusInside() {
+    if (dialog.getAttribute("aria-hidden") !== "false" || dialog.contains(document.activeElement)) return;
     (dialog.querySelector('button, input:not([type="hidden"]), select') || dialog).focus();
-  });
+  }
+
+  requestAnimationFrame(moveFocusInside);
+  // A fragment navigation can reset focus after a dialog opens during initial load.
+  if (document.readyState !== "complete") {
+    window.addEventListener("load", () => requestAnimationFrame(moveFocusInside), { once: true });
+  }
 }
 
 function restoreDialogFocus(dialog) {
@@ -474,7 +480,7 @@ document.querySelectorAll(".currency-toggle-btn").forEach((btn) => {
   });
 });
 
-function openCheckoutModal(tier, planName) {
+function openCheckoutModal(tier, planName, trigger) {
   if (!checkoutModal) return;
   closeTrialModal();
   currentPlan = { tier, name: planName };
@@ -484,7 +490,7 @@ function openCheckoutModal(tier, planName) {
   checkoutModal.classList.add("open");
   checkoutModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  focusDialog(checkoutModal);
+  focusDialog(checkoutModal, trigger);
 }
 
 function closeCheckoutModal() {
@@ -551,7 +557,7 @@ function updateOrderSummary() {
 // Attach event listeners to all pricing section buttons
 document.querySelectorAll(".pricing-tier .price-card button[data-plan]").forEach((button) => {
   button.addEventListener("click", () => {
-    openCheckoutModal(button.closest(".pricing-tier").dataset.tier, button.dataset.plan);
+    openCheckoutModal(button.closest(".pricing-tier").dataset.tier, button.dataset.plan, button);
   });
 });
 
@@ -887,13 +893,13 @@ if (statBand) {
 const trialModal = document.getElementById("trial-modal");
 const trialClose = document.getElementById("trial-close");
 
-function openTrialModal() {
-  if (!trialModal) return;
+function openTrialModal(trigger) {
+  if (!trialModal || trialModal.classList.contains("open")) return;
   closeCheckoutModal();
   trialModal.classList.add("open");
   trialModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  focusDialog(trialModal);
+  focusDialog(trialModal, trigger);
 }
 
 function closeTrialModal() {
@@ -908,15 +914,24 @@ function closeTrialModal() {
   }
 }
 
-if (window.self !== window.top && window.location.hash === "#trial-embed") {
+function openLinkedTrial() {
+  if (window.self === window.top && location.hash === "#trial") {
+    openTrialModal(document.querySelector(".trial-route-cta"));
+  }
+}
+
+if (window.self !== window.top && location.hash === "#trial-embed") {
   openTrialModal();
+} else {
+  openLinkedTrial();
+  window.addEventListener("hashchange", openLinkedTrial);
 }
 
 // Bind all "Free Trial" buttons and links across the site to open the Free Trial Modal
 document.querySelectorAll('a[href="#trial"], .dock-cta, .whatsapp-float, .header-trial-btn, .hero-primary-btn, .btn-open-trial-modal').forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
-    openTrialModal();
+    openTrialModal(btn);
   });
 });
 
@@ -1187,6 +1202,7 @@ document.addEventListener("mouseleave", (e) => {
 // GLOBAL ANCHOR & CTA BUTTON NAVIGATION HANDLER
 // -------------------------------------------------------------
 document.addEventListener("click", (e) => {
+  if (e.defaultPrevented) return;
   const link = e.target.closest('a[href^="#"]');
   if (!link) return;
 
@@ -1196,8 +1212,7 @@ document.addEventListener("click", (e) => {
   // Open modal directly if trial CTA
   if (targetId === "#trial") {
     e.preventDefault();
-    closeCheckoutModal();
-    openTrialModal();
+    openTrialModal(link);
     return;
   }
 

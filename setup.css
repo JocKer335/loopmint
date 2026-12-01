@@ -47,7 +47,7 @@
   background-image:
     linear-gradient(90deg, rgba(5, 17, 31, 0.95) 0%, rgba(5, 17, 31, 0.82) 46%, rgba(5, 17, 31, 0.2) 100%),
     linear-gradient(0deg, rgba(5, 17, 31, 0.86) 0%, rgba(5, 17, 31, 0) 56%),
-    url("assets/guide-devices.jpg");
+    url("assets/guide-devices-hero.webp");
   background-position: center 46%;
   background-size: cover;
   color: #ffffff;
