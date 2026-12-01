@@ -508,6 +508,8 @@ function updateOrderSummary() {
   const sym = offer.symbol;
   const activationSummary = document.getElementById("sum-player-activation");
   if (activationSummary) activationSummary.textContent = offer.activation;
+  const separateActivation = document.getElementById("sum-separate-activation");
+  if (separateActivation) separateActivation.hidden = name !== "1 Month";
   const totalTVs = 1 + extraDevices; // main TV + extras
   const priceCents = Math.round(offer.price * 100);
   const deviceAddOnPrice = extraDevices * priceCents / 100;

@@ -2064,6 +2064,11 @@ body.theme-night .showing-count-text {
   font-size: 1.1rem;
 }
 
+.player-activation-note .activation-rate {
+  display: inline;
+  font-size: inherit;
+}
+
 .player-activation-note p {
   margin: 0;
   color: var(--lm-theme-muted, #566575);
