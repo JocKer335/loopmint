@@ -200,8 +200,8 @@ const yearEndCutoff = Date.parse("2027-01-01T00:00:00Z");
 function yearEndOfferActive() {
   return Date.now() < yearEndCutoff;
 }
-function viewingPlanLabel(tier, plan) {
-  return tier === "VIP" && plan === "1 Year" && yearEndOfferActive() ? "1 Year + 1 free month" : plan;
+function viewingPlanLabel(plan) {
+  return plan === "1 Year" && yearEndOfferActive() ? "1 Year + 1 free month" : plan;
 }
 
 /* CURRENCY SWITCHER LOGIC */
@@ -228,35 +228,19 @@ const planDataMap = {
   "3 Years": { EUR: 200, USD: 232, original: { EUR: 250, USD: 290 }, period: { EUR: "/ 3 years", USD: "/ 3 yrs" } }
 };
 
-const proPricesEUR = {
-  "1 Month": { price: 9.99, original: 15 },
-  "6 Months": { price: 45, original: 60 },
-  "1 Year": { price: 65, original: 80 },
-  "2 Years": { price: 110, original: 150 },
-  "3 Years": { price: 150, original: 180 }
-};
-const proRenewalEUR = 12;
-// Match the VIP catalog's fixed USD pricing ratio and whole-dollar rounding.
-const proUsdRate = 1.16;
 const formatAmount = (value) => Number.isInteger(value) ? String(value) : value.toFixed(2);
 
-let currentPlan = { tier: "VIP", name: "6 Months" };
+let currentPlanName = "6 Months";
 let extraDevices = 0;
 
-function planOffer(tier, name, currency = currentCurrency) {
+function planOffer(name, currency = currentCurrency) {
   const plan = planDataMap[name];
   const symbol = currencyConfig[currency].symbol;
-  const proAmount = (amount) => {
-    if (currency === "EUR") return amount;
-    const precision = Number.isInteger(amount) ? 1 : 100;
-    return Math.round(amount * proUsdRate * precision) / precision;
-  };
-  const isPro = tier === "Pro";
-  const renewal = plan.intro ? (isPro ? proAmount(proRenewalEUR) : plan.renewal[currency]) : null;
+  const renewal = plan.intro ? plan.renewal[currency] : null;
 
   return {
-    price: isPro ? proAmount(proPricesEUR[name].price) : plan[currency],
-    original: isPro ? proAmount(proPricesEUR[name].original) : plan.original[currency],
+    price: plan[currency],
+    original: plan.original[currency],
     renewalLabel: renewal === null ? "" : `${symbol}${formatAmount(renewal)}/month`,
     period: plan.period[currency],
     symbol,
@@ -379,29 +363,17 @@ function setCurrency(curr) {
 
   // Update Page Pricing Cards & Breakdown Chips
   document.querySelectorAll(".pricing-tier .price-card").forEach((card) => {
-    const tier = card.closest(".pricing-tier").dataset.tier;
     const button = card.querySelector("button[data-plan]");
     const name = button.dataset.plan;
-    const offer = planOffer(tier, name, curr);
+    const offer = planOffer(name, curr);
     const amountEl = card.querySelector(".current-price");
     const originalAmountEl = card.querySelector(".original-price");
     const chipEl = card.querySelector(".monthly-breakdown-chip");
     amountEl.textContent = `${sym}${formatAmount(offer.price)}`;
     button.dataset.price = amountEl.textContent;
     if (originalAmountEl) originalAmountEl.textContent = `${sym}${offer.original}`;
-    if (tier === "VIP") {
-      const index = Object.keys(planDataMap).indexOf(name);
-      chipEl.textContent = name === "1 Year" && bonus ? `13 months · ${annualRate} / mo` : matrix.chips[index];
-    } else if (chipEl) {
-      if (offer.renewalLabel) {
-        chipEl.textContent = `Then ${offer.renewalLabel}`;
-      } else {
-        const [length, unit] = name.split(" ");
-        const months = Number(length) * (unit.startsWith("Year") ? 12 : 1);
-        const saving = Math.round((1 - offer.price / offer.original) * 100);
-        chipEl.textContent = `${sym}${(offer.price / months).toFixed(2)} / mo · Save ${saving}%`;
-      }
-    }
+    const index = Object.keys(planDataMap).indexOf(name);
+    chipEl.textContent = name === "1 Year" && bonus ? `13 months · ${annualRate} / mo` : matrix.chips[index];
   });
 
   // Update Economizer Table Matrix
@@ -451,12 +423,10 @@ function setCurrency(curr) {
 }
 
 function updateCheckoutPlans() {
-  const tierHeading = document.getElementById("checkout-plan-tier");
-  tierHeading.textContent = `${currentPlan.tier} server plans`;
   planOptCards.forEach((card) => {
-    const offer = planOffer(currentPlan.tier, card.dataset.plan);
+    const offer = planOffer(card.dataset.plan);
     const priceSpan = card.querySelector(".plan-opt-price");
-    const active = card.dataset.plan === currentPlan.name;
+    const active = card.dataset.plan === currentPlanName;
     card.dataset.price = offer.price;
     card.dataset.period = offer.period;
     card.classList.toggle("active", active);
@@ -480,10 +450,10 @@ document.querySelectorAll(".currency-toggle-btn").forEach((btn) => {
   });
 });
 
-function openCheckoutModal(tier, planName, trigger) {
+function openCheckoutModal(planName, trigger) {
   if (!checkoutModal) return;
   closeTrialModal();
-  currentPlan = { tier, name: planName };
+  currentPlanName = planName;
   updateCheckoutPlans();
   updateOrderSummary();
 
@@ -503,8 +473,8 @@ function closeCheckoutModal() {
 }
 
 function updateOrderSummary() {
-  const { tier, name } = currentPlan;
-  const offer = planOffer(tier, name);
+  const name = currentPlanName;
+  const offer = planOffer(name);
   const sym = offer.symbol;
   const activationSummary = document.getElementById("sum-player-activation");
   if (activationSummary) activationSummary.textContent = offer.activation;
@@ -532,7 +502,7 @@ function updateOrderSummary() {
     }
   }
 
-  if (sumPlanName) sumPlanName.textContent = `${tier} \u00b7 ${viewingPlanLabel(tier, name)}`;
+  if (sumPlanName) sumPlanName.textContent = `VIP \u00b7 ${viewingPlanLabel(name)}`;
   if (sumPlanPrice) {
     const renewalNote = offer.renewalLabel
       ? `<small class="summary-offer-note">Then ${offer.renewalLabel}</small>`
@@ -559,14 +529,14 @@ function updateOrderSummary() {
 // Attach event listeners to all pricing section buttons
 document.querySelectorAll(".pricing-tier .price-card button[data-plan]").forEach((button) => {
   button.addEventListener("click", () => {
-    openCheckoutModal(button.closest(".pricing-tier").dataset.tier, button.dataset.plan, button);
+    openCheckoutModal(button.dataset.plan, button);
   });
 });
 
 // Plan option card click inside modal
 planOptCards.forEach((card) => {
   card.addEventListener("click", () => {
-    currentPlan.name = card.dataset.plan;
+    currentPlanName = card.dataset.plan;
     updateCheckoutPlans();
     updateOrderSummary();
   });
@@ -667,8 +637,8 @@ btnSubmitWhatsapp?.addEventListener("click", () => {
 
   if (!valid) return;
 
-  const { tier, name } = currentPlan;
-  const offer = planOffer(tier, name);
+  const name = currentPlanName;
+  const offer = planOffer(name);
   const totalStr = sumTotalToday.textContent;
   const fullName = `${firstName} ${lastName}`.trim() || "Customer";
   const priorityRequested = priorityToggleBtn?.classList.contains("active") ? "Yes, when available" : "No";
@@ -683,8 +653,8 @@ btnSubmitWhatsapp?.addEventListener("click", () => {
     `WhatsApp: ${fullWhatsAppNumber}\n` +
     `Device: ${device}\n\n` +
     `ORDER DETAILS\n` +
-    `Server: ${tier}\n` +
-    `Plan: ${viewingPlanLabel(tier, name)}\n` + introOfferLine +
+    `Server: VIP\n` +
+    `Plan: ${viewingPlanLabel(name)}\n` + introOfferLine +
     `Player-app activation: ${offer.activation} (compatible app; licence terms apply)\n` +
     `Screens: ${1 + extraDevices}\n` +
     `Total shown: ${totalStr} (${currentCurrency})\n` +
@@ -698,13 +668,13 @@ btnSubmitWhatsapp?.addEventListener("click", () => {
 
 // Inquire via WhatsApp (Pre-filled Auto Message with Selected Plan Details)
 btnInquireWhatsapp?.addEventListener("click", () => {
-  const { tier, name } = currentPlan;
-  const offer = planOffer(tier, name);
+  const name = currentPlanName;
+  const offer = planOffer(name);
   const planPrice = `${offer.symbol}${formatAmount(offer.price)} ${currentCurrency}`;
   const introText = offer.renewalLabel
     ? ` first-month offer for new clients (${planPrice}, then ${offer.renewalLabel})`
     : ` plan (${planPrice})`;
-  const inquireMsg = `Hello LoopMint Sales & Setup! I'm interested in the ${tier} ${viewingPlanLabel(tier, name)}${introText} and have a question before completing my order. Can you help me?`;
+  const inquireMsg = `Hello LoopMint Sales & Setup! I'm interested in the VIP ${viewingPlanLabel(name)}${introText} and have a question before completing my order. Can you help me?`;
   navigateToWhatsApp(`https://wa.me/447907504571?text=${encodeURIComponent(inquireMsg)}`);
 });
 
@@ -1258,38 +1228,6 @@ function highlightNavOnScroll() {
 window.addEventListener("scroll", highlightNavOnScroll);
 window.addEventListener("load", highlightNavOnScroll);
 
-function initialisePricingServerPicker() {
-  const picker = document.getElementById("pricing-server-picker");
-  if (!picker) return;
-
-  const choices = [...picker.querySelectorAll("button[aria-controls]")];
-  const panels = choices.map(button => document.getElementById(button.getAttribute("aria-controls")));
-
-  function selectPanel(panel) {
-    panels.forEach((item, index) => {
-      const selected = item === panel;
-      item.hidden = !selected;
-      choices[index].setAttribute("aria-pressed", String(selected));
-    });
-  }
-
-  function linkedPanel() {
-    return panels.find(panel => location.hash === "#" + panel.id);
-  }
-
-  selectPanel(linkedPanel() || panels[0]);
-  choices.forEach((button, index) => {
-    button.addEventListener("click", () => selectPanel(panels[index]));
-  });
-  window.addEventListener("hashchange", () => {
-    const panel = linkedPanel();
-    if (!panel) return;
-    selectPanel(panel);
-    panel.scrollIntoView();
-  });
-  picker.hidden = false;
-}
-
 function initialiseYearEndOffer() {
   const dialog = document.getElementById("year-end-offer");
   if (!dialog || window.self !== window.top || !yearEndOfferActive()) return;
@@ -1324,5 +1262,4 @@ function initialiseYearEndOffer() {
   waitForExpiry();
 }
 setCurrency(currentCurrency);
-initialisePricingServerPicker();
 initialiseYearEndOffer();

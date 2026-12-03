@@ -8784,10 +8784,6 @@ main > section[id] {
   --pricing-control-bg: #132b3b;
   --pricing-control-border: #456171;
   --pricing-focus: #87eddb;
-  --pricing-pro-bg: #184746;
-  --pricing-pro-border: #80e6cc;
-  --pricing-vip-bg: #49311e;
-  --pricing-vip-border: #f3b67a;
   color: var(--pricing-ink);
 }
 
@@ -8796,10 +8792,6 @@ body.theme-bright .pricing-section {
   --pricing-control-bg: #fff;
   --pricing-control-border: #a2b9bb;
   --pricing-focus: #087761;
-  --pricing-pro-bg: #e2f6ee;
-  --pricing-pro-border: #408b76;
-  --pricing-vip-bg: #fff0dc;
-  --pricing-vip-border: #ab7036;
 }
 
 .pricing-section .pricing-header {
@@ -8837,66 +8829,8 @@ body.theme-bright .pricing-section {
   box-shadow: none;
 }
 
-.pricing-server-picker {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: min(520px, 100%);
-  margin: 0 auto 29px;
-}
-
-.pricing-server-picker button {
-  padding: 12px 15px;
-  border: 1px solid var(--pricing-control-border);
-  border-radius: 14px;
-  background: var(--pricing-control-bg);
-  color: var(--pricing-ink);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color .2s ease, background .2s ease;
-}
-
-.pricing-server-picker button:hover {
-  border-color: var(--pricing-focus);
-}
-
-.pricing-server-picker button[aria-pressed="true"] {
-  border-color: var(--pricing-pro-border);
-  background: var(--pricing-pro-bg);
-}
-
-.pricing-server-picker button[aria-controls="vip-plans"][aria-pressed="true"] {
-  border-color: var(--pricing-vip-border);
-  background: var(--pricing-vip-bg);
-}
-
-.pricing-server-picker button strong,
-.pricing-server-picker button span {
-  display: block;
-}
-
-.pricing-server-picker button strong {
-  font-size: 1.03rem;
-  font-weight: 900;
-}
-
-.pricing-server-picker button span {
-  margin-top: 3px;
-  color: var(--pricing-muted);
-  font-size: .78rem;
-  line-height: 1.35;
-}
-
 .pricing-tier {
   scroll-margin-top: 105px;
-}
-
-.pricing-tier + .pricing-tier {
-  margin-top: 32px;
-}
-
-.pricing-server-picker:not([hidden]) ~ .pricing-tier {
-  margin-top: 0;
 }
 
 .pricing-tier-heading {
@@ -8944,7 +8878,6 @@ body.theme-bright .pricing-section {
   outline-offset: 4px;
 }
 
-.pricing-server-picker button:focus-visible,
 #page-currency-switch button:focus-visible {
   outline: 2px solid var(--pricing-focus);
   outline-offset: 4px;
