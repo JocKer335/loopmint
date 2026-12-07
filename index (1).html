@@ -28,7 +28,7 @@
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://loopmint.net/#organization","name":"LoopMint","url":"https://loopmint.net/","logo":"https://loopmint.net/assets/loopmint-mark-transparent.png"},{"@type":"WebSite","@id":"https://loopmint.net/#website","name":"LoopMint","url":"https://loopmint.net/","publisher":{"@id":"https://loopmint.net/#organization"},"inLanguage":"en"},{"@type":"FAQPage","@id":"https://loopmint.net/#faq","mainEntity":[{"@type":"Question","name":"What do I need to watch?","acceptedAnswer":{"@type":"Answer","text":"You’ll need a supported device and a reliable internet connection. We have setup guides for Smart TVs, streaming sticks, boxes, phones, tablets, and computers."}},{"@type":"Question","name":"How long does setup take?","acceptedAnswer":{"@type":"Answer","text":"It depends on your device and the player app. Tell us the model you have and we’ll point you to the right instructions."}},{"@type":"Question","name":"Is there a contract?","acceptedAnswer":{"@type":"Answer","text":"Choose from 1 month, 6 months, 1 year, 2 years, or 3 years. Plans renew only if you ask to continue. Please read the plan terms and refund policy before you pay."}},{"@type":"Question","name":"What affects picture quality?","acceptedAnswer":{"@type":"Answer","text":"Your internet connection, device, app, and the option you choose can all affect picture quality. Try it on your own screen and connection during the free trial."}},{"@type":"Question","name":"Can I try it before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Request a free 24-hour trial before choosing a paid plan. You don’t need a payment card to send the request."}},{"@type":"Question","name":"Is LoopMint available in my country?","acceptedAnswer":{"@type":"Answer","text":"You can ask about a trial or plan from anywhere in the world. What’s available and which apps work can depend on your country and device, so tell Sales & Setup where you’ll watch. See the availability guide."}},{"@type":"Question","name":"Is player-app activation included?","acceptedAnswer":{"@type":"Answer","text":"Every LoopMint plan except the one-month plan includes free activation for a compatible player app. Six-month and one-year plans cover one year of activation. Two-year and three-year plans cover lifetime activation under the app provider’s licence terms. Separate LoopMint activation for a compatible player costs €7 for one year or €15 for lifetime activation. Viewing access lasts for the plan you buy."}}]}]}</script>
     <link rel="preload" href="assets/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.min.css?v=d101faa6bcf2" />
+    <link rel="stylesheet" href="styles.min.css?v=f89279dc6b57" />
     <link rel="stylesheet" href="motion.min.css?v=c6a519576a7c" />
 
     <!-- FAVICON & BRAND ICON -->
@@ -246,8 +246,8 @@
         <div class="shell trial-experience-grid">
           <div class="trial-experience-copy">
             <p class="kicker orange">TRY IT ON YOUR SCREEN</p>
-            <h2>See how it works on your screen first.</h2>
-            <p>Request a free 24-hour trial and tell us what device you’ll use. We’ll send the matching setup steps; you don’t need to enter payment details to request a trial.</p>
+            <h2>Free 24-hour IPTV trial</h2>
+            <p>Try LoopMint on a compatible smart TV, Fire TV Stick, phone, tablet or computer. Tell us where you watch and which device you use so we can confirm the setup.</p>
             <div class="trial-assurance-row" aria-label="Trial assurances">
               <span>24 hours</span>
               <span>No payment card</span>
@@ -255,15 +255,15 @@
             </div>
           </div>
           <div class="trial-request-panel">
-            <div class="trial-request-status"><span></span> Trial request route</div>
+            <div class="trial-request-status"><span></span> How to request your trial</div>
             <ol class="trial-request-steps">
-              <li><b>01</b><span><strong>Pick the screen you’ll use</strong><small>TV, streaming stick, box, phone, tablet, or computer.</small></span></li>
-              <li><b>02</b><span><strong>Tell us a little about it</strong><small>Your name, device, and WhatsApp number are enough to start.</small></span></li>
-              <li><b>03</b><span><strong>Follow the setup steps</strong><small>We’ll point you to the player and instructions for your device.</small></span></li>
-              <li><b>04</b><span><strong>Try it before you decide</strong><small>Your trial ends on its own. Choose a paid plan only if you want to continue.</small></span></li>
+              <li><b>01</b><span><strong>Fill in the trial form</strong><small>Enter your first name, WhatsApp number, country code and device.</small></span></li>
+              <li><b>02</b><span><strong>Send the request in WhatsApp</strong><small>Select Continue with WhatsApp, then send the prepared message.</small></span></li>
+              <li><b>03</b><span><strong>Confirm when your 24 hours start</strong><small>We’ll reply with setup instructions and confirm the start time with you.</small></span></li>
+              <li><b>04</b><span><strong>Test on your own device</strong><small>Your trial ends on its own. Choose a paid plan only if you want to continue.</small></span></li>
             </ol>
             <button type="button" class="trial-route-cta btn-open-trial-modal">Request free 24-hour trial</button>
-            <p class="trial-route-note">Viewing options depend on your location and device. <a href="terms.html">Trial terms</a> apply.</p>
+            <p class="trial-route-note">Availability depends on your country and device. <a href="setup.html">Check device setup</a> or read the <a href="terms.html">trial terms</a>.</p>
           </div>
         </div>
       </section>
@@ -464,8 +464,8 @@
         <div class="shell">
           <div class="pricing-header">
             <div>
-              <h2>Choose your server and plan.</h2>
-              <p class="pricing-sub">Compare Pro and VIP by term, price and player activation. See the <a href="terms.html">plan terms</a> and <a href="refunds.html">refund policy</a>.</p>
+              <h2>Choose your plan.</h2>
+              <p class="pricing-sub">Compare VIP plans by term, price and player activation. <a href="#trial">Try LoopMint free for 24 hours</a> before you choose. See the <a href="terms.html">plan terms</a> and <a href="refunds.html">refund policy</a>.</p>
             </div>
             <div class="pricing-header-right">
               <div class="currency-switch-wrapper" id="page-currency-switch" role="group" aria-label="Preferred pricing currency">
@@ -474,112 +474,7 @@
               </div>
             </div>
           </div>
-          <div class="pricing-server-picker" id="pricing-server-picker" role="group" aria-label="Choose a server" hidden>
-            <button type="button" aria-controls="pro-plans" aria-pressed="true">
-              <strong>Pro</strong>
-              <span>Advanced professional server</span>
-            </button>
-            <button type="button" aria-controls="vip-plans" aria-pressed="false">
-              <strong>VIP</strong>
-              <span>Our most advanced server</span>
-            </button>
-          </div>
-
-          <section class="pricing-tier" id="pro-plans" data-tier="Pro" aria-labelledby="pro-plans-title">
-            <header class="pricing-tier-heading">
-              <h3 id="pro-plans-title">Pro plans</h3>
-            </header>
-            <div class="price-grid">
-              <article class="price-card intro-price-card">
-                <div class="price-card-top">
-                  <span class="price-tier">NEW CLIENT OFFER</span>
-                  <h4>1 Month</h4>
-                  <div class="price-amount"><span class="original-price">&#8364;15</span><strong class="current-price">&#8364;9.99</strong><span class="price-period">first month</span></div>
-                  <div class="monthly-breakdown-chip intro-offer-chip">Then &#8364;12 / month</div>
-                </div>
-                <ul>
-                  <li>Live &amp; On-Demand Content</li>
-                  <li>Player activation sold separately</li>
-                  <li>Good for testing the service</li>
-                  <li>Main device setup support</li>
-                  <li>Content guide categories</li>
-                  <li>WhatsApp Support</li>
-                </ul>
-                <button type="button" data-plan="1 Month" aria-label="Choose Pro 1 month">Get your first month</button>
-              </article>
-              <article class="price-card">
-                <div class="price-card-top">
-                  <span class="price-tier">FLEXIBLE</span>
-                  <h4>6 Months</h4>
-                  <div class="price-amount"><span class="original-price">&#8364;60</span><strong class="current-price">&#8364;45</strong><span class="price-period">6 months</span></div>
-                  <div class="monthly-breakdown-chip save-19">&#8364;7.50 / mo &middot; Save 25%</div>
-                </div>
-                <ul>
-                  <li>Live &amp; On-Demand Content</li>
-                  <li>Free player activation for one year</li>
-                  <li>Longer viewing window</li>
-                  <li>Setup refresh help</li>
-                  <li>Expiry reminders</li>
-                  <li>WhatsApp Support</li>
-                </ul>
-                <button type="button" data-plan="6 Months" aria-label="Choose Pro 6 months">Choose 6 months</button>
-              </article>
-              <article class="price-card featured">
-                <em>Annual pick</em>
-                <div class="price-card-top">
-                  <span class="price-tier">ANNUAL</span>
-                  <h4>1 Year</h4>
-                  <div class="price-amount"><span class="original-price">&#8364;80</span><strong class="current-price">&#8364;65</strong><span class="price-period">year</span></div>
-                  <div class="monthly-breakdown-chip save-44">&#8364;5.42 / mo &middot; Save 19%</div>
-                </div>
-                <ul>
-                  <li>Best balance for most homes</li>
-                  <li>Free player activation for one year</li>
-                  <li>Setup guidance</li>
-                  <li>Favorites &amp; App Guidance</li>
-                  <li>Plan expiry reminders</li>
-                  <li>Renewal Reminders</li>
-                </ul>
-                <button type="button" data-plan="1 Year" aria-label="Choose Pro 1 year">Choose 1 year</button>
-              </article>
-              <article class="price-card">
-                <div class="price-card-top">
-                  <span class="price-tier">LONG RUN</span>
-                  <h4>2 Years</h4>
-                  <div class="price-amount"><span class="original-price">&#8364;150</span><strong class="current-price">&#8364;110</strong><span class="price-period">2 years</span></div>
-                  <div class="monthly-breakdown-chip save-62">&#8364;4.58 / mo &middot; Save 27%</div>
-                </div>
-                <ul>
-                  <li>24 total months</li>
-                  <li>Free lifetime player activation</li>
-                  <li>Lower long-run rate</li>
-                  <li>Expanded Setup Assistance</li>
-                  <li>TV &amp; Receiver Compatibility</li>
-                  <li>Support during your plan</li>
-                </ul>
-                <button type="button" data-plan="2 Years" aria-label="Choose Pro 2 years">Choose 2 years</button>
-              </article>
-              <article class="price-card">
-                <div class="price-card-top">
-                  <span class="price-tier">MAXIMUM TERM</span>
-                  <h4>3 Years</h4>
-                  <div class="price-amount"><span class="original-price">&#8364;180</span><strong class="current-price">&#8364;150</strong><span class="price-period">3 years</span></div>
-                  <div class="monthly-breakdown-chip save-62">&#8364;4.17 / mo &middot; Save 17%</div>
-                </div>
-                <ul>
-                  <li>36 total months</li>
-                  <li>Free lifetime player activation</li>
-                  <li>Long-term price certainty</li>
-                  <li>Expanded Setup Assistance</li>
-                  <li>TV &amp; Receiver Compatibility</li>
-                  <li>Support during your plan</li>
-                </ul>
-                <button type="button" data-plan="3 Years" aria-label="Choose Pro 3 years">Choose 3 years</button>
-              </article>
-            </div>
-          </section>
-
-          <div class="pricing-tier" id="vip-plans" data-tier="VIP" aria-labelledby="vip-plans-title" role="region">
+          <div class="pricing-tier" id="vip-plans" aria-labelledby="vip-plans-title" role="region">
             <header class="pricing-tier-heading">
               <h3 id="vip-plans-title">VIP plans</h3>
             </header>
@@ -1062,6 +957,7 @@
         Claim on WhatsApp
       </a>
       <small>Message us on WhatsApp. No code needed.</small>
+      <small><a class="hero-secondary-btn" href="#trial">Start with a free trial</a></small>
     </dialog>
 
     <!-- CHECKOUT MODAL -->
@@ -1402,6 +1298,6 @@
       </div>
     </div>
 
-    <script src="script.min.js?v=706a488f6709"></script>
+    <script src="script.min.js?v=9c7bc234318b"></script>
   </body>
 </html>

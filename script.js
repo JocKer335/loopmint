@@ -903,7 +903,9 @@ if (window.self !== window.top && location.hash === "#trial-embed") {
 document.querySelectorAll('a[href="#trial"], .dock-cta, .whatsapp-float, .header-trial-btn, .hero-primary-btn, .btn-open-trial-modal').forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
-    openTrialModal(btn);
+    const offerDialog = btn.closest("#year-end-offer[open]");
+    if (offerDialog) offerDialog.close();
+    openTrialModal(offerDialog ? document.querySelector(".hero-primary-btn") : btn);
   });
 });
 
