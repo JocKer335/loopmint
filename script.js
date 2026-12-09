@@ -825,7 +825,7 @@ function startCounterAnimation() {
 
     function updateCount(currentTime) {
       const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
+      const progress = Math.max(0, Math.min(elapsed / duration, 1));
       const easeOutProgress = 1 - Math.pow(1 - progress, 2);
       const currentValue = start + (target - start) * easeOutProgress;
 
