@@ -181,10 +181,8 @@ const checkoutForm = document.getElementById("checkout-form");
 const checkoutChangePlan = document.getElementById("checkout-change-plan");
 const btnInquireWhatsapp = document.getElementById("btn-inquire-whatsapp");
 let selectedPaymentMethod = "";
-function navigateToWhatsApp(url) {
-  if (typeof window.trackLoopMintWhatsAppContact === "function") {
-    window.trackLoopMintWhatsAppContact("sales");
-  }
+function navigateToWhatsApp(url, funnel, planName, currency) {
+  window.trackLoopMintWhatsAppContact?.("sales", funnel, planName, currency);
   if (typeof window.__loopmintCaptureWhatsApp === "function") {
     window.__loopmintCaptureWhatsApp(url);
     return;
@@ -466,6 +464,7 @@ function openCheckoutModal(planName, trigger) {
   if (checkoutChangePlan) checkoutChangePlan.open = false;
   document.body.style.overflow = "hidden";
   focusDialog(checkoutModal, trigger);
+  window.trackLoopMintAnalytics?.("checkout_open", currentPlanName, currentCurrency);
 }
 
 function closeCheckoutModal() {
@@ -642,7 +641,7 @@ checkoutForm?.addEventListener("submit", (event) => {
     `Please confirm availability and send the next steps on WhatsApp.`;
 
   const encodedMsg = encodeURIComponent(message);
-  navigateToWhatsApp(`https://wa.me/447907504571?text=${encodedMsg}`);
+  navigateToWhatsApp(`https://wa.me/447907504571?text=${encodedMsg}`, "checkout", name, currentCurrency);
 });
 
 // Inquire via WhatsApp (Pre-filled Auto Message with Selected Plan Details)
@@ -851,6 +850,7 @@ function openTrialModal(trigger) {
   trialModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   focusDialog(trialModal, trigger);
+  window.trackLoopMintAnalytics?.("trial_open");
 }
 
 function closeTrialModal() {
@@ -927,7 +927,7 @@ function sendTrialWhatsApp(nameId, countryId, phoneId) {
     `Device: ${device}\n\n` +
     `Please send the matching setup steps and trial details.`;
 
-  navigateToWhatsApp(`https://wa.me/447907504571?text=${encodeURIComponent(message)}`);
+  navigateToWhatsApp(`https://wa.me/447907504571?text=${encodeURIComponent(message)}`, "trial");
   return true;
 }
 

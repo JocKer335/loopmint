@@ -20,6 +20,7 @@ trialLinks.forEach((link) => {
     trialFrame.src = "../#trial-embed";
     document.body.classList.add("blog-modal-open");
     document.body.append(trialFrame);
+    window.trackLoopMintAnalytics?.('trial_open');
   });
 });
 
@@ -34,6 +35,7 @@ window.addEventListener("message", (event) => {
              event.data.url.startsWith("https://wa.me/447907504571?text=")) {
     const url = event.data.url;
     closeBlogTrial();
+    window.trackLoopMintWhatsAppContact?.('sales', 'trial');
     window.location.assign(url);
   }
 });
