@@ -282,7 +282,7 @@ const economizerMatrixData = {
       '<span class="save-badge save-best">Longest fixed term</span>'
     ],
     keep: [
-      '<strong>€12 first month for new clients</strong></li><li>Live & on-demand content</li><li>Setup help on WhatsApp</li><li>Player activation available separately',
+      '<strong>€12 first month for new clients</strong></li><li>Live & on-demand content</li><li>Setup help on WhatsApp',
       'Everything in 1 Month</li><li>Lower €9.17/mo rate</li><li>Setup Refresh Help',
       'Everything in 6 Months</li><li><strong>€7.08 monthly equivalent</strong></li><li>Setup guidance</li><li>15% OFF Multi-Screen Perks',
       '<strong>24 total months</strong></li><li><strong>€6.25 monthly equivalent</strong></li><li>Support for active plans</li><li>Price set for 2 years',
@@ -328,7 +328,7 @@ const economizerMatrixData = {
       '<span class="save-badge save-best">Longest fixed term</span>'
     ],
     keep: [
-      '<strong>$14 first month for new clients</strong></li><li>Live & on-demand content</li><li>Setup help on WhatsApp</li><li>Player activation available separately',
+      '<strong>$14 first month for new clients</strong></li><li>Live & on-demand content</li><li>Setup help on WhatsApp',
       'Everything in 1 Month</li><li>Lower $10.67/mo rate</li><li>Setup Refresh Help',
       'Everything in 6 Months</li><li><strong>$8.25 monthly equivalent</strong></li><li>Setup guidance</li><li>15% OFF Multi-Screen Perks',
       '<strong>24 total months</strong></li><li><strong>$7.25 monthly equivalent</strong></li><li>Support for active plans</li><li>Price set for 2 years',
