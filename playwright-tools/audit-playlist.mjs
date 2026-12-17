@@ -97,6 +97,8 @@ try {
     const queue = await data();
     assert(!JSON.stringify(queue).includes(secret));
     assert.equal(queue.find(e => e[0] === 'config')[2].page_location, editor);
+    assert.equal(await p.evaluate(() => document.querySelector('iframe').contentWindow.location.href), editor);
+    assert.equal(p.url(), editor);
     assert.deepEqual(queue.filter(e => e[0] === 'event').map(e => e.slice(1)), [
       'playlist_import','playlist_edit','playlist_download_request','playlist_trial_click','playlist_plans_click'
     ].map(name => [name,{send_to:'G-BSNXB0B4Z6'}]));

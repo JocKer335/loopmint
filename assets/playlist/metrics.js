@@ -16,6 +16,10 @@
     // This document has no forms, file input, download links or playlist data.
     if (window === parent || !allowed()) return;
     try { if (parent.location.origin !== location.origin) return; } catch { return; }
+    // The tag can read the frame URL even when page_location is set in config.
+    // Align only this blank frame with the public page, without query or hash.
+    const page = location.origin + '/playlist-manager.html';
+    history.replaceState(null, '', page);
     const id = 'G-BSNXB0B4Z6';
     window.dataLayer = [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -25,7 +29,7 @@
     });
     window.gtag('js', new Date());
     window.gtag('config', id, {
-      page_location: location.origin + '/playlist-manager.html',
+      page_location: page,
       page_referrer: '', allow_google_signals: false, allow_ad_personalization_signals: false
     });
     window.addEventListener('message', event => {
