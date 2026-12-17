@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>LoopMint Playlist Manager | Free M3U &amp; M3U8 Editor</title>
+  <meta name="description" content="Open an M3U or M3U8 channel list, edit names and groups, reorder channels and download a new playlist. All edits stay in your browser.">
+  <link rel="canonical" href="https://loopmint.net/playlist-manager.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LoopMint Playlist Manager | Free M3U &amp; M3U8 Editor">
+  <meta property="og:description" content="Organise your channels and download an edited playlist on your own device.">
+  <meta property="og:url" content="https://loopmint.net/playlist-manager.html">
+  <meta property="og:image" content="https://loopmint.net/assets/loopmint-football-hero.png">
+  <link rel="icon" href="assets/loopmint-mark-transparent.png">
+  <link rel="stylesheet" href="assets/playlist/editor.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"LoopMint Playlist Manager",
+    "url":"https://loopmint.net/playlist-manager.html",
+    "description":"Edit and download M3U and M3U8 channel lists locally in your browser.",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+    "publisher":{"@type":"Organization","name":"LoopMint","url":"https://loopmint.net/"}
+  }
+  </script>
+  <script defer src="assets/playlist/m3u.js"></script>
+  <script defer src="assets/playlist/metrics.js"></script>
+  <script defer src="assets/playlist/editor.js"></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5q0-1 1-1h6l2 3h8q1 0 1 1v3M3 20l2-9h17l-2 9z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="paste-icon" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H5v16h14V5h-3M9 12h6m-6 4h5"/></symbol>
+  </svg>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><img src="assets/loopmint-mark-transparent.png" width="37" height="26" alt="">Loop<span>Mint</span></a>
+    <a class="guide" href="guides.html">Help centre</a>
+    <a class="trial" href="./#trial" id="headerTrial" target="_blank" rel="noopener">Free trial <svg class="icon"><use href="#arrow"/></svg></a>
+  </nav></header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="eyebrow">LoopMint tools</div>
+      <h1><span class="visually-hidden">LoopMint </span>Playlist Manager</h1>
+      <p>Rename, group and reorder channels. Download a fresh copy for your player.</p>
+      <svg id="wave" aria-hidden="true" viewBox="0 0 500 160" preserveAspectRatio="none">
+        <defs><linearGradient id="sea"><stop stop-color="#13e3ce" stop-opacity="0"/><stop offset=".38" stop-color="#24e7be"/><stop offset=".76" stop-color="#35c8f0"/><stop offset="1" stop-color="#35c8f0" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="url(#sea)" fill="none"></g>
+      </svg>
+    </div>
+    <section class="panel" id="welcome" aria-label="Open a playlist">
+      <div id="drop">
+        <svg class="art" aria-hidden="true" viewBox="0 0 156 108" fill="none">
+          <circle cx="78" cy="56" r="50" fill="#d9f5ec"/>
+          <g stroke="#21af9b" stroke-width="2" stroke-linecap="round"><path d="M18 38h10m-5-5v10m103-20h8m-4-4v8M23 79h.2m114-17h.2"/></g>
+          <g transform="rotate(-13 77 55)"><rect x="46" y="13" width="59" height="79" rx="8" fill="#185461"/></g>
+          <g transform="rotate(7 77 55)"><rect x="52" y="12" width="61" height="80" rx="8" fill="white" stroke="#76c8b9" stroke-width="2"/>
+          <path d="M65 37h35M65 48h35M65 59h21" stroke="#abc9ca" stroke-width="4" stroke-linecap="round"/>
+          <rect x="41" y="65" width="53" height="24" rx="6" fill="#08786f"/><text x="67" y="82" font-size="14" font-weight="800" fill="white" text-anchor="middle">M3U</text></g>
+          <circle cx="112" cy="79" r="18" fill="#ff822d" stroke="white" stroke-width="3"/><path d="M112 87V71m-7 7 7-7 7 7" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2>Open your playlist</h2>
+        <p>Drop a file here or choose one from your device.</p>
+        <input id="file" type="file" accept=".m3u,.m3u8" hidden>
+        <div class="actions">
+          <button id="pick" class="primary"><svg class="icon"><use href="#folder"/></svg>Choose file</button>
+          <button id="paste"><svg class="icon"><use href="#paste-icon"/></svg>Paste text</button>
+        </div>
+        <small>.m3u &nbsp; / &nbsp; .m3u8 &nbsp; · &nbsp; UTF-8 &nbsp; · &nbsp; Up to 20 MB</small>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+      <div class="extras"><button class="link" id="sample">Try a sample playlist <svg class="icon"><use href="#arrow"/></svg></button><span>or</span><button class="link" id="empty">Start from scratch</button></div>
+      <noscript>Enable JavaScript to edit a playlist in your browser.</noscript>
+    </section>
+    <section id="editor" class="panel" hidden aria-label="Edit playlist">
+      <div class="bar heading">
+        <div class="filename"><h2 id="filename" tabindex="-1"></h2><p id="summary"></p></div>
+        <div class="actions"><button id="clear">Close file</button><button id="export" class="primary"><svg class="icon"><use href="#download"/></svg>Download</button></div>
+      </div>
+      <aside id="offer" hidden aria-label="After download">
+        <div><strong>Download requested</strong>
+          <p>Check your saved copy before closing this tab.</p>
+          <a id="plans" href="./#pricing" target="_blank" rel="noopener">Need a new IPTV playlist? View plans →</a>
+        </div>
+        <a class="trial" id="trialOffer" href="./#trial" target="_blank" rel="noopener">Get a Free 24h IPTV Trial <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="dismiss" aria-label="Dismiss download message">×</button>
+      </aside>
+      <p id="demo" hidden>Sample only. These example addresses do not play live channels.</p>
+      <div class="tools">
+        <label class="search"><svg class="icon"><use href="#glass"/></svg><input id="search" type="search" autocomplete="off" aria-label="Search channels" placeholder="Search channels"></label>
+        <select id="filter" aria-label="Filter by group"><option>All groups</option></select>
+        <button id="undo" disabled>Undo</button>
+        <button id="add"><svg class="icon"><use href="#plus"/></svg>Add channel</button>
+      </div>
+      <div class="selection" hidden id="selection"><strong id="selected"></strong><button class="link" id="deselect">Clear selection</button><button class="link danger" id="remove">Remove selected</button></div>
+      <div class="line labels"><input type="checkbox" id="all" aria-label="Select all channels on this page"><span>Position</span><span>Channel</span><span class="groupLabel">Group</span><span class="end">Actions</span></div>
+      <ol id="rows"></ol>
+      <div class="bar bottom"><span id="range"></span><div class="actions"><button id="prev" aria-label="Previous page">Previous</button><button id="next" aria-label="Next page">Next</button></div></div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+    <p class="privacy"><svg class="icon"><use href="#lock"/></svg><span>Your playlist stays in this tab. LoopMint never uploads it to a server. Keep your download private.</span></p>
+    <section class="help" aria-label="Using the editor">
+      <a class="walkthrough" target="_blank" rel="noopener" href="blog/how-to-edit-m3u-playlist.html">How to edit an M3U playlist step by step <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <details><summary>Which files can I edit?</summary><p>Open a UTF-8 M3U or M3U8 channel list with up to 50,000 entries. You can also paste the text inside the file. A provider login, a playlist download link and an HLS video manifest serve different purposes. This editor never opens stream addresses.</p></details>
+      <details><summary>How do I use my edited playlist on a TV?</summary><p>Download your copy before leaving. Import it in a player that accepts local files. If your player requires a URL, ask your provider how to use an updated list. Editing here does not change your provider’s list or sync with SET IPTV. <a href="blog/set-iptv-setup-activation.html">Read the SET IPTV guide</a>.</p></details>
+    </section>
+    <label class="analytics" hidden><input type="checkbox" id="analytics"><span>Allow Google Analytics on LoopMint to count visits and actions such as edits, downloads and trial clicks. Playlist contents and file names stay private. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></span></label>
+  </main>
+  <footer class="wrap"><span>© LoopMint</span><a href="blog/m3u-vs-xtream-codes.html">M3U guide</a><a href="privacy.html">Privacy</a></footer>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <form id="form" autocomplete="off">
+      <h2 id="dialogTitle"></h2>
+      <div id="fields"></div>
+      <p id="problem" role="alert" class="error"></p>
+      <div class="actions"><button id="cancel" type="button">Cancel</button><button id="apply" type="submit" class="primary">Save</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
