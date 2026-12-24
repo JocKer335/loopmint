@@ -1,4 +1,5 @@
 (() => {
+  const arabic = document.documentElement.lang.split('-')[0] === 'ar';
   const marketingKey = 'loopmint_marketing_choice';
   const analyticsKey = 'loopmint_analytics_choice';
   const measurementId = 'G-BSNXB0B4Z6';
@@ -6,7 +7,7 @@
     'trial_open', 'pricing_view', 'checkout_open',
     'trial_whatsapp_click', 'checkout_whatsapp_click', 'whatsapp_contact_click'
   ]);
-  const planNames = new Set(['1 Month', '6 Months', '1 Year', '2 Years', '3 Years']);
+  const planNames = new Set(['1 Month', '3 Months', '6 Months', '1 Year', '2 Years', '3 Years']);
   const pixelId = document.querySelector('meta[name="loopmint-meta-pixel"]')?.content;
   const privacyUrl = new URL('privacy.html', document.currentScript.src).href;
   const embeddedTrial = document.documentElement.classList.contains('trial-popup-embed');
@@ -65,7 +66,7 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
     document.head.append(tag);
 
-    const prices = document.querySelectorAll('#vip-plans .current-price');
+    const prices = document.querySelectorAll('#vip-plans .current-price, #pricing .plan strong');
     if (prices.length && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         if (entries.some(entry => entry.intersectionRatio >= 0.5) &&
@@ -110,7 +111,7 @@
   function choose(marketing, analytics) {
     marketingChoice = marketing;
     analyticsChoice = analytics;
-    writeChoice(marketingKey, marketing);
+    if (!arabic) writeChoice(marketingKey, marketing);
     if (measurementId) writeChoice(analyticsKey, analytics);
     closeBanner();
 
@@ -125,6 +126,27 @@
 
   function showBanner() {
     if (embeddedTrial || banner) return;
+    if (arabic) {
+      banner = document.createElement('section');
+      banner.className = 'lm-consent-banner';
+      banner.setAttribute('aria-label', 'إعدادات الخصوصية');
+      banner.innerHTML = `
+        <div class="lm-consent-copy">
+          <strong>إحصاءات الزيارات</strong>
+          <p>هل تسمح باستخدام Google Analytics لمعرفة الصفحات التي تزورها والأزرار التي تضغط عليها؟
+          <a href="${privacyUrl}">سياسة الخصوصية بالإنجليزية</a></p>
+        </div>
+        <div class="lm-consent-actions">
+          <button type="button" data-choice="declined">رفض</button>
+          <button type="button" data-choice="accepted">سماح</button>
+        </div>`;
+      banner.addEventListener('click', event => {
+        const button = event.target.closest('button[data-choice]');
+        if (button) choose(marketingChoice, button.dataset.choice);
+      });
+      document.body.append(banner);
+      return;
+    }
     banner = document.createElement('aside');
     banner.className = 'lm-consent-banner';
     banner.setAttribute('aria-label', 'Optional tracking choices');
@@ -160,5 +182,5 @@
   }
   if (marketingChoice === 'accepted') startPixel();
   startAnalytics();
-  if (!marketingChoice || (measurementId && !analyticsChoice)) showBanner();
+  if ((!arabic && !marketingChoice) || (measurementId && !analyticsChoice)) showBanner();
 })();
