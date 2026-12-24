@@ -158,7 +158,7 @@ for(const form of all('dialog form')) {
       isTrial ? undefined : planTerms[plan.selectedIndex],
       isTrial ? undefined : LMPrices.payment
     );
-    window.open('https://wa.me/212704884555?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');
+    window.open('https://wa.me/447907504571?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');
   });
 }
 function showForm(selector, trigger) {
